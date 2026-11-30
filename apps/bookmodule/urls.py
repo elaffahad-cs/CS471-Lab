@@ -47,6 +47,14 @@ urlpatterns = [
     path('lab10/forms/addbook/', views.add_book_form, name='books.lab10.form.add'),
     path('lab10/forms/editbook/<int:id>/', views.edit_book_form, name='books.lab10.form.edit'),
     path('lab10/forms/deletebook/<int:id>/', views.delete_book_form, name='books.lab10.form.delete'),
+    path('lab11/students/',views.students_list,name='students.list'),
+    path('lab11/students/add/',views.add_student,name='students.add'),
+    path('lab11/students/edit/<int:id>/',views.edit_student,name='students.edit'),
+    path('lab11/students/delete/<int:id>/',views.delete_student,name='students.delete'),
+    path('lab11/task2/students/',views.student2_list,name='student2.list'),
+    path('lab11/task2/add/',views.add_student2,name='student2.add'),
+    path('lab11/task2/add_addresses/',views.add_addresses2,name='addresses2.add'),
+    path('lab11/task3/addproduct/',views.add_product,name='product.add'),
 
 
 

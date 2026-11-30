@@ -4,9 +4,9 @@ from django.db.models import Count, Sum, Avg, Max, Min, Value, OuterRef, Subquer
 from django.http import HttpResponse
 from .models import Student, Address
 from django.utils import timezone
-from .models import Publisher, Author, Lab9Book
+from .models import Publisher, Author, Lab9Book, Student2,Address2
 from django.db.models.functions import Coalesce
-from .forms import BookForm
+from .forms import BookForm, StudentForm,Student2Form, ProductForm
 # -------------------------
 # Lab3 (saved for future use)
 # -------------------------
@@ -596,3 +596,147 @@ def delete_book_form(request, id):
         'bookmodule/deletebook_form.html',
         {'book': book}
     )
+
+def students_list(request):
+
+    students = Student.objects.all()
+
+    return render(
+        request,
+        'bookmodule/students_list.html',
+        {'students': students}
+    )
+
+def add_student(request):
+
+    if request.method == 'POST':
+
+        form = StudentForm(request.POST)
+
+        if form.is_valid():
+
+            form.save()
+
+            return redirect('students.list')
+
+    else:
+
+        form = StudentForm()
+
+    return render(
+        request,
+        'bookmodule/student_form.html',
+        {'form': form}
+    )
+
+def edit_student(request, id):
+
+    student = get_object_or_404(Student, id=id)
+
+    if request.method == 'POST':
+
+        form = StudentForm(
+            request.POST,
+            instance=student
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            return redirect('students.list')
+
+    else:
+
+        form = StudentForm(instance=student)
+
+    return render(
+        request,
+        'bookmodule/student_form.html',
+        {'form': form}
+    )
+
+def delete_student(request, id):
+
+    student = get_object_or_404(Student, id=id)
+
+    if request.method == 'POST':
+
+        student.delete()
+
+        return redirect('students.list')
+
+    return render(
+        request,
+        'bookmodule/delete_student.html',
+        {'student': student}
+    )
+
+
+def student2_list(request):
+
+    students = Student2.objects.all()
+
+    return render(
+        request,
+        'bookmodule/student2_list.html',
+        {'students': students}
+    )
+
+def add_student2(request):
+
+    if request.method == 'POST':
+
+        form = Student2Form(request.POST)
+
+        if form.is_valid():
+
+            form.save()
+
+            return redirect('student2.list')
+
+    else:
+
+        form = Student2Form()
+
+    return render(
+        request,
+        'bookmodule/student2_form.html',
+        {'form': form}
+    )
+
+def add_addresses2(request):
+
+    Address2.objects.all().delete()
+
+    Address2.objects.create(city="Riyadh")
+    Address2.objects.create(city="Qassim")
+    Address2.objects.create(city="Jeddah")
+
+    return HttpResponse("Addresses Added Successfully")
+
+def add_product(request):
+
+    if request.method == 'POST':
+
+        form = ProductForm(
+            request.POST,
+            request.FILES
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            return redirect('product.add')
+
+    else:
+
+        form = ProductForm()
+
+    return render(
+        request,
+        'bookmodule/product_form.html',
+        {'form': form}
+    )
+
